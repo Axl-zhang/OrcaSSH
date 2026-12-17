@@ -1,12 +1,12 @@
 # OrcaSSH 1.0.0
 
-Click **SSH** in Orca’s status bar, pick a saved host, and press `Enter`. Each connection opens in its own terminal tab in Orca’s floating workspace. Leave a monitor running in one tab while you work in another.
+Click **SSH** at the bottom right of Orca, then click a saved host or select it and press `Enter`. Each connection opens in its own terminal tab in Orca’s floating workspace. Leave a monitor running in one tab while you work in another.
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-![Searching for a saved host, opening its SSH terminal, and watching CPU activity in btop](docs/media/connect.gif)
+![Clicking SSH on the status bar, expanding a group in the floating menu, selecting Compute, and running btop on the server](docs/media/connect.gif)
 
-*The demo combines OrcaSSH’s real menu, a local SSH session with a sample host name, and a CPU graph recorded separately on a Linux server. The tab strip and keystrokes are overlays. To try it, run `btop` on a host where it’s installed.*
+*Recorded in Orca with a live SSH connection. The server runs `btop` with its usual settings. The sign-in step is omitted and private details are masked. Both recordings use English menu labels for the demo. Version 1.0.0 ships with a Simplified Chinese menu.*
 
 ## Install on Windows
 
