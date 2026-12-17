@@ -1,0 +1,39 @@
+{
+  "manifestVersion": 2,
+  "id": "orcassh",
+  "name": "OrcaSSH",
+  "version": "1.0.0",
+  "description": "原生浮动工作区的 SSH 收藏菜单与独立终端标签",
+  "engines": {
+    "orca": ">=1.4.301"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "worker.mjs",
+  "capabilities": [],
+  "contributes": {
+    "commands": [
+      {
+        "id": "orcassh.open",
+        "title": "OrcaSSH · 在原生浮窗打开 SSH",
+        "when": "global"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "orcassh.open",
+        "key": "Ctrl+Alt+Shift+S",
+        "when": "global"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "ssh",
+        "text": "SSH",
+        "icon": "terminal",
+        "command": "orcassh.open",
+        "tooltip": "打开 OrcaSSH"
+      }
+    ]
+  }
+}
