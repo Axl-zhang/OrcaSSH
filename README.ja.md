@@ -1,4 +1,4 @@
-# OrcaSSH 1.0.0
+# OrcaSSH 1.0.1
 
 Orca の右下にある **SSH** をクリックし、お気に入りの接続先をクリックするか、選択して `Enter` を押すと、フローティングワークスペースにターミナルが開きます。接続ごとにタブが分かれるので、片方でサーバーの負荷を監視しながら、もう片方で作業できます。
 
@@ -6,19 +6,21 @@ Orca の右下にある **SSH** をクリックし、お気に入りの接続先
 
 ![右下の SSH をクリックし、フローティングメニューでグループを展開して Compute に接続し、サーバー上で btop を実行する様子](docs/media/connect.gif)
 
-*Orca から実際のサーバーに SSH で接続し、普段の設定のまま `btop` を実行した画面です。認証中の映像は省き、個人情報は隠しています。両方の録画でデモ用の英語表記を使用しています。配布版 1.0.0 のメニューは簡体字中国語です。*
+*Orca から実際のサーバーに SSH で接続し、普段の設定のまま `btop` を実行した画面です。認証中の映像は省き、個人情報は隠しています。両方の録画でデモ用の英語表記を使用しています。配布版 1.0.1 のメニューは簡体字中国語です。*
 
 ## Windows にインストールする
 
 Windows x64 で、Orca デスクトップ版 1.4.301 以降、Windows PowerShell 5.1、Node.js 24、OpenSSH を使います。Orca と Node.js は既定の場所にインストールしてください。OrcaSSH は Git for Windows 付属の SSH クライアントを優先し、見つからない場合は Windows OpenSSH を使います。
 
-Orca を実行する PC の PowerShell で、次のコマンドを実行します。[プラグインのディレクトリ](OrcaSSH/)をそのままインストールできます。ビルドや npm パッケージの追加は不要です。
+[Orca コミュニティのプラグイン一覧](https://orca.dev/plugins/Axl-zhang/OrcaSSH)
+
+Orca デスクトップ版を使う PC で、次のコマンドを実行して最新版をインストールします。
 
 ```powershell
-git clone https://github.com/Axl-zhang/OrcaSSH.git
-cd OrcaSSH
-orca plugin install .\OrcaSSH --json
+orca plugin install Axl-zhang/OrcaSSH --json
 ```
+
+GitHub とコミュニティ版の ID は `axl-zhang.orcassh` です。フォルダから `local.orcassh` をインストール済みの場合は、片方だけを有効にしてください。
 
 初回はソースコードと権限を確認してから、Orca が表示する `--approve` 付きのコマンドを実行してください。OrcaSSH は `trusted-worker` を使うため、マニフェストの `capabilities` が空でも、現在の Windows ユーザーの権限でローカルのプログラムを実行できます。
 
@@ -62,7 +64,7 @@ SSH が異常終了すると、タブにエラーと終了コードが残りま�
 | --- | --- |
 | `Permission denied` | ユーザー名と認証方式を確認し、タブ上部に表示された SSH クライアントから鍵や SSH エージェントを利用できるか調べます。 |
 | `Bad owner or permissions` | SSH 設定ファイルの所有者とアクセス権を確認します。OrcaSSH がアクセス権を変更したり、ホスト鍵の検証を無効にしたりすることはありません。 |
-| メニューが開かない | Node.js が `Program Files\nodejs` にあるか確認し、`orca plugin logs local.orcassh --json` でログを調べます。 |
+| メニューが開かない | Node.js が `Program Files\nodejs` にあるか確認し、`orca plugin logs axl-zhang.orcassh --json` でログを調べます。 |
 
 ## 動作確認とアンインストール
 
@@ -76,4 +78,4 @@ orca plugin check .\OrcaSSH --json
 node tests/loopback.cjs
 ```
 
-アンインストールするには、メニューと使い終わったセッションを閉じ、`orca plugin uninstall local.orcassh --json` を実行します。お気に入り、SSH 設定、鍵は PC に残ります。
+アンインストールするには、メニューと使い終わったセッションを閉じ、`orca plugin uninstall axl-zhang.orcassh --json` を実行します。お気に入り、SSH 設定、鍵は PC に残ります。

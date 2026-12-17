@@ -2,8 +2,9 @@
   "manifestVersion": 2,
   "id": "orcassh",
   "name": "OrcaSSH",
-  "version": "1.0.0",
-  "description": "原生浮动工作区的 SSH 收藏菜单与独立终端标签",
+  "version": "1.0.1",
+  "license": "MIT",
+  "description": "Search saved SSH hosts and open each in a native floating terminal tab on Windows. Simplified Chinese menu.",
   "engines": {
     "orca": ">=1.4.301"
   },

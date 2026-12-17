@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import manifest from "./orca-plugin.json" with { type: "json" };
 import { create } from "./cli.mjs";
 import { groups, clean, favorites, sshCommand } from "./core.mjs";
 const esc = "\x1b[",
@@ -70,7 +71,7 @@ export function run(home, state, config) {
     function line(text, color = "") {
       lines.push(color + fit(text, w) + reset);
     }
-    line("  SSH 收藏    /    OrcaSSH 1.0.0", mint);
+    line("  SSH 收藏    /    OrcaSSH " + manifest.version, mint);
     const form = mode === "form";
     if (form) {
       line(editIndex < 0 ? "  添加服务器" : "  编辑服务器", bright);

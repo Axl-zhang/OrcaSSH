@@ -1,4 +1,4 @@
-# OrcaSSH 1.0.0
+# OrcaSSH 1.0.1
 
 点击 Orca 右下角的 **SSH**，在浮窗里单击收藏的服务器，或选中后按 `Enter`。每次连接都有独立的终端标签，可以在一个标签里看资源占用，切到另一个标签继续工作。
 
@@ -6,19 +6,21 @@
 
 ![点击右下角 SSH，展开浮窗中的分组，点击 Compute 并在服务器上运行 btop](docs/media/connect.gif)
 
-*在 Orca 原生浮窗实录，直接在远程服务器上按原有配置运行 `btop`。录制跳过了登录验证，并遮挡了私人信息。两段演示使用英文菜单，1.0.0 安装版的菜单为简体中文。*
+*在 Orca 原生浮窗实录，直接在远程服务器上按原有配置运行 `btop`。录制跳过了登录验证，并遮挡了私人信息。两段演示使用英文菜单，1.0.1 安装版的菜单为简体中文。*
 
 ## 在 Windows 上安装
 
 适用于 Windows x64，需要 Orca 桌面版 1.4.301 或更高版本、Windows PowerShell 5.1、Node.js 24 和 OpenSSH。请将 Orca 和 Node.js 安装在默认位置。插件优先使用 Git for Windows 自带的 SSH 客户端，找不到时使用 Windows OpenSSH。
 
-在运行 Orca 的电脑上打开 PowerShell，执行以下命令。[插件目录](OrcaSSH/)可以直接安装，无需构建或安装 npm 依赖。
+[Orca 社区插件市场](https://orca.dev/plugins/Axl-zhang/OrcaSSH)
+
+在运行 Orca 桌面端的电脑上执行以下命令，安装最新发布版。
 
 ```powershell
-git clone https://github.com/Axl-zhang/OrcaSSH.git
-cd OrcaSSH
-orca plugin install .\OrcaSSH --json
+orca plugin install Axl-zhang/OrcaSSH --json
 ```
+
+GitHub 和社区市场安装的插件 ID 为 `axl-zhang.orcassh`。如果已经从目录安装过 `local.orcassh`，请只启用其中一个版本。
 
 首次安装时，请先核对源码和权限，再执行 Orca 返回的带 `--approve` 的命令。插件使用 `trusted-worker`，即使清单中的 `capabilities` 为空，也能以当前 Windows 用户的权限运行本机程序。
 
@@ -62,7 +64,7 @@ SSH 异常退出时，标签会保留原始错误和退出码。输入 `R` 后�
 | --- | --- |
 | `Permission denied` | 检查用户名和认证方式，确认标签顶部标明的 SSH 客户端能访问相应的密钥或 SSH agent。 |
 | `Bad owner or permissions` | 检查 SSH 配置文件的所有者与访问权限。插件不会修改文件权限或关闭主机密钥校验。 |
-| 菜单未出现 | 检查 Node.js 是否安装在 `Program Files\nodejs` 下，运行 `orca plugin logs local.orcassh --json` 查看日志。 |
+| 菜单未出现 | 检查 Node.js 是否安装在 `Program Files\nodejs` 下，运行 `orca plugin logs axl-zhang.orcassh --json` 查看日志。 |
 
 ## 验证与卸载
 
@@ -76,4 +78,4 @@ orca plugin check .\OrcaSSH --json
 node tests/loopback.cjs
 ```
 
-卸载前，退出菜单和不再使用的会话，再运行 `orca plugin uninstall local.orcassh --json`。个人收藏、SSH 配置和密钥都会保留。
+卸载前，退出菜单和不再使用的会话，再运行 `orca plugin uninstall axl-zhang.orcassh --json`。个人收藏、SSH 配置和密钥都会保留。

@@ -1,4 +1,4 @@
-# OrcaSSH 1.0.0
+# OrcaSSH 1.0.1
 
 Click **SSH** at the bottom right of Orca, then click a saved host or select it and press `Enter`. Each connection opens in its own terminal tab in Orca’s floating workspace. Leave a monitor running in one tab while you work in another.
 
@@ -6,19 +6,21 @@ Click **SSH** at the bottom right of Orca, then click a saved host or select it 
 
 ![Clicking SSH on the status bar, expanding a group in the floating menu, selecting Compute, and running btop on the server](docs/media/connect.gif)
 
-*Recorded in Orca with a live SSH connection. The server runs `btop` with its usual settings. The sign-in step is omitted and private details are masked. Both recordings use English menu labels for the demo. Version 1.0.0 ships with a Simplified Chinese menu.*
+*Recorded in Orca with a live SSH connection. The server runs `btop` with its usual settings. The sign-in step is omitted and private details are masked. Both recordings use English menu labels for the demo. Version 1.0.1 ships with a Simplified Chinese menu.*
 
 ## Install on Windows
 
 Use Windows x64 with Orca Desktop 1.4.301 or later, Windows PowerShell 5.1, Node.js 24, and OpenSSH. Use the default installation paths for Orca and Node.js. OrcaSSH first looks for the SSH client bundled with Git for Windows. If it can’t find it, it uses Windows OpenSSH.
 
-Run these commands in PowerShell on the computer running Orca. The [plugin directory](OrcaSSH/) is ready to install without a build or npm dependencies.
+[Orca community directory](https://orca.dev/plugins/Axl-zhang/OrcaSSH)
+
+Install the latest release on the computer running Orca Desktop.
 
 ```powershell
-git clone https://github.com/Axl-zhang/OrcaSSH.git
-cd OrcaSSH
-orca plugin install .\OrcaSSH --json
+orca plugin install Axl-zhang/OrcaSSH --json
 ```
+
+The GitHub and community installs use `axl-zhang.orcassh`. If you already use the folder install (`local.orcassh`), keep only one copy enabled.
 
 Review the source and permissions before running the command Orca prints with `--approve`. The plugin uses a `trusted-worker` that can run local programs with your Windows account’s privileges, even though the manifest lists no additional capabilities.
 
@@ -62,7 +64,7 @@ If SSH fails, the tab keeps the original error and exit code visible. Type `R` a
 | --- | --- |
 | `Permission denied` | Check the username and authentication method. Make sure the SSH client named at the top of the tab can access your key or agent. |
 | `Bad owner or permissions` | Check ownership and permissions on your SSH config. OrcaSSH leaves file permissions and host key checks intact. |
-| No menu appears | Check that Node.js is in `Program Files\nodejs` and run `orca plugin logs local.orcassh --json`. |
+| No menu appears | Check that Node.js is in `Program Files\nodejs` and run `orca plugin logs axl-zhang.orcassh --json`. |
 
 ## Verify or uninstall
 
@@ -76,4 +78,4 @@ orca plugin check .\OrcaSSH --json
 node tests/loopback.cjs
 ```
 
-To uninstall, close the menu and any sessions you’ve finished with, then run `orca plugin uninstall local.orcassh --json`. Your favorites, SSH config, and keys stay on the computer.
+To uninstall, close the menu and any sessions you’ve finished with, then run `orca plugin uninstall axl-zhang.orcassh --json`. Your favorites, SSH config, and keys stay on the computer.
